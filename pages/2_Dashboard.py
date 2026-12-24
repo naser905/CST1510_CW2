@@ -14,7 +14,11 @@ require_login()
 
 st.title("Dashboard")
 conn = connect_database()
-df = get_all_records(conn)
+try:
+    df = get_all_records(conn)
+except Exception:
+    st.info("Run `python load_data.py` first.")
+    st.stop()
 conn.close()
 
 if df.empty:

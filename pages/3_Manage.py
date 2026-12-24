@@ -15,7 +15,11 @@ require_login()
 st.title("Manage the data")
 conn = connect_database()
 
-df = get_all_records(conn)
+try:
+    df = get_all_records(conn)
+except Exception:
+    st.info("Run `python load_data.py` first.")
+    st.stop()
 if df.empty:
     st.info("The database is empty. Run `python load_data.py` in the terminal first.")
     st.stop()
