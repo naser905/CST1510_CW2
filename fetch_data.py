@@ -44,6 +44,7 @@ def tidy_data(df):
   """Rename, keep and clean the columns."""
   df = df.rename(columns=RENAME)
   df = df[KEEP]
+  df = df.replace("", pd.NA)
   df = df.dropna(subset=MUST_HAVE)
   return df
 
