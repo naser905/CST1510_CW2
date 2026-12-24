@@ -38,8 +38,13 @@ with add_tab:
             else:
                 values[column] = st.text_input(column)
         if st.form_submit_button("Add row"):
-            add_record(conn, values)
-            st.success("Row added.")
+            if values["country"].strip() == "" or values["continent"].strip() == "":
+                st.error("Country and continent cannot be empty.")
+            elif min(values["cases"], values["deaths"], values["population"]) < 0:
+                st.error("Numbers cannot be negative.")
+            else:
+                add_record(conn, values)
+                st.success("Row added.")
 
 with edit_tab:
     row_id = st.number_input("row_id (shown on the Data page)", min_value=1, step=1, key="edit_id")
