@@ -36,4 +36,4 @@ The first command fills the database , the second opens the web app after that y
 ```bash
 python -m pytest
 ```
-all 10 tests ,pass .
+All 10 tests pass .
